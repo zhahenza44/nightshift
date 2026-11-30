@@ -19,7 +19,7 @@
     type: validTypes.includes(initialType) ? initialType : "all",
     q: getParam("q") || "",
     sort: "recommended",
-    days: getParam("days") || "",
+    days: getParam("days") ? String(normalizeDays(getParam("days"))) : "",
     start: getParam("start") || ""
   };
 

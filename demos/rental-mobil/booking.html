@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Booking Mobil — Arunika Drive</title>
+  <title>Booking Mobil | Arunika Drive</title>
   <meta name="description" content="Isi data booking rental mobil Arunika Drive. Pilih durasi, opsi sopir, dan lokasi antar-jemput. Total biaya tampil transparan sebelum konfirmasi.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,19 +83,7 @@
 
                   <div class="field">
                     <label for="days">Durasi sewa</label>
-                    <select class="select" id="days" name="days" required>
-                      <option value="1">1 hari</option>
-                      <option value="2">2 hari</option>
-                      <option value="3">3 hari</option>
-                      <option value="4">4 hari</option>
-                      <option value="5">5 hari</option>
-                      <option value="6">6 hari</option>
-                      <option value="7">7 hari (diskon 10%)</option>
-                      <option value="10">10 hari (diskon 10%)</option>
-                      <option value="14">14 hari (diskon 10%)</option>
-                      <option value="21">21 hari (diskon 10%)</option>
-                      <option value="30">30 hari (diskon 10%)</option>
-                    </select>
+                    <select class="select" id="days" name="days" required></select>
                     <p class="field-error" data-error-for="days"></p>
                   </div>
 
@@ -116,9 +104,9 @@
                   <div class="field field-full">
                     <label for="delivery">Lokasi serah terima</label>
                     <select class="select" id="delivery" name="delivery">
-                      <option value="office">Ambil di kantor — gratis</option>
-                      <option value="city">Antar dalam kota — +Rp50.000</option>
-                      <option value="airport">Antar bandara — +Rp100.000</option>
+                      <option value="office">Ambil di kantor, gratis</option>
+                      <option value="city">Antar dalam kota, +Rp50.000</option>
+                      <option value="airport">Antar bandara, +Rp100.000</option>
                     </select>
                   </div>
 
@@ -140,7 +128,7 @@
                 <img id="summary-image" src="assets/car-mpv.svg" alt="">
                 <div>
                   <h3 id="summary-name">Pilih mobil</h3>
-                  <p id="summary-type">—</p>
+                  <p id="summary-type">-</p>
                 </div>
               </div>
               <div class="summary-rows" id="summary-rows"></div>

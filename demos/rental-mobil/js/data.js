@@ -141,6 +141,25 @@ const CARS = [
 
 const DRIVER_FEE_PER_DAY = 150000;
 const DELIVERY_FEES = { office: 0, city: 50000, airport: 100000 };
+
+const DURATION_OPTIONS = [1, 2, 3, 4, 5, 6, 7, 10, 14, 21, 30];
+const DEFAULT_DAYS = 3;
+
+function normalizeDays(value) {
+  const days = Number(value);
+  return DURATION_OPTIONS.includes(days) ? days : DEFAULT_DAYS;
+}
+
+function durationLabel(days) {
+  return days + " hari" + (days >= 7 ? " (diskon 10%)" : "");
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
 const DELIVERY_LABELS = {
   office: "Ambil di kantor",
   city: "Antar dalam kota (+Rp50.000)",
@@ -164,7 +183,7 @@ function getWhatsAppUrl(message) {
 }
 
 function calcBooking(car, days, withDriver, deliveryKey) {
-  const safeDays = Math.max(1, Math.min(30, Number(days) || 1));
+  const safeDays = normalizeDays(days);
   const base = car.price * safeDays;
   const driverFee = withDriver ? DRIVER_FEE_PER_DAY * safeDays : 0;
   const deliveryFee = DELIVERY_FEES[deliveryKey] || 0;

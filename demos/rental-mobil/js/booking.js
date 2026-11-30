@@ -26,10 +26,10 @@
     return `<option value="${car.id}"${selected}>${car.name} — ${formatRupiah(car.price)}/hari</option>`;
   }).join("");
 
-  const paramDays = getParam("days");
-  if (paramDays && daysSelect.querySelector(`option[value="${paramDays}"]`)) {
-    daysSelect.value = paramDays;
-  }
+  daysSelect.innerHTML = DURATION_OPTIONS
+    .map((days) => '<option value="' + days + '">' + durationLabel(days) + "</option>")
+    .join("");
+  daysSelect.value = String(normalizeDays(getParam("days")));
 
   const today = new Date();
   startInput.min = today.toISOString().split("T")[0];
@@ -161,7 +161,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
         </div>
         <h2>Booking siap dikonfirmasi</h2>
-        <p>Terima kasih, ${payload.name}. Ringkasan booking sudah disiapkan. Klik tombol di bawah untuk mengirim detail ke tim kami via WhatsApp dan mengecek ketersediaan unit.</p>
+        <p>Terima kasih, ${escapeHtml(payload.name)}. Ringkasan booking sudah disiapkan. Klik tombol di bawah untuk mengirim detail ke tim kami via WhatsApp dan mengecek ketersediaan unit.</p>
         <div class="summary-card" style="max-width: 460px; margin: 0 auto 1.4rem; text-align: left; position: static;">
           <div class="summary-rows" style="margin-bottom: .9rem;">
             <div class="summary-row"><span>Mobil</span><strong>${payload.car.name}</strong></div>
