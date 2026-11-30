@@ -3,3 +3,4 @@ set -e
 
 python3 -m unittest discover -s tests
 python3 tests/browser_smoke.py
+python3 tests/demo_smoke.py --target demos/
