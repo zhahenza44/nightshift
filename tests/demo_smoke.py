@@ -118,6 +118,21 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+def cleanup(client, browser, profile, server):
+    try:
+        if client is not None:
+            client.close()
+    finally:
+        browser.terminate()
+        try:
+            browser.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            browser.kill()
+        shutil.rmtree(profile, ignore_errors=True)
+        server.shutdown()
+        server.server_close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", default="demos/", help="HTML file or directory under the repo root")
@@ -216,16 +231,7 @@ def main():
         result["error"] = str(error)
         result["failed"] += 1
     finally:
-        if client is not None:
-            client.close()
-        browser.terminate()
-        try:
-            browser.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            browser.kill()
-        shutil.rmtree(profile, ignore_errors=True)
-        server.shutdown()
-        server.server_close()
+        cleanup(client, browser, profile, server)
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
     print(f"checks={result['checks']} failed={result['failed']}")

@@ -53,3 +53,22 @@ class DemoStaticTest(unittest.TestCase):
             html = read(DEMO / page)
             with self.subTest(page=page):
                 self.assertIsNone(re.search(r'<option value="\d+">\d+ hari', html))
+
+    def test_demo_probe_cleanup_survives_client_close_error(self):
+        import sys
+        import tempfile
+        from unittest.mock import MagicMock
+
+        sys.path.insert(0, str(ROOT / "tests"))
+        import demo_smoke
+
+        client = MagicMock()
+        client.close.side_effect = RuntimeError("close failed")
+        browser = MagicMock()
+        server = MagicMock()
+        with tempfile.TemporaryDirectory() as profile:
+            with self.assertRaises(RuntimeError):
+                demo_smoke.cleanup(client, browser, profile, server)
+        browser.terminate.assert_called_once_with()
+        server.shutdown.assert_called_once_with()
+        server.server_close.assert_called_once_with()
