@@ -89,7 +89,7 @@ class ContentTest(unittest.TestCase):
         self.assertNotIn("EST. 2020", HTML)
 
     def test_portfolio_sites_are_listed(self):
-        for title in ("YOGAS BIKE SHOP", "RHINOWALK INDONESIA"):
+        for title in ("YOGAS BIKERSHOP", "RHINOWALK INDONESIA"):
             with self.subTest(title=title):
                 self.assertIn("<h3>" + title + "</h3>", HTML)
         for marker in (
@@ -99,7 +99,7 @@ class ContentTest(unittest.TestCase):
             'class="project-visual project-visual--yogas project-visual--live"',
             'class="project-visual project-visual--rhinowalk project-visual--live"',
             'class="pv-frame"',
-            'title="Yogas Bike Shop website preview"',
+            'title="Yogas Bikershop website preview"',
             'title="Rhinowalk Indonesia website preview"',
         ):
             with self.subTest(marker=marker):
