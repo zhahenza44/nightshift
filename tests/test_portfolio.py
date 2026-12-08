@@ -61,7 +61,7 @@ class ContentTest(unittest.TestCase):
                 self.assertIn(marker, HTML)
         for marker in (
             '<a href="#cv"><span>02</span>CV</a>',
-            '<a href="#work"><span>03</span>Work &amp; Services</a>',
+            '<a href="#work"><span>03</span>Portofolio &amp; Services</a>',
             '<a href="#process"><span>04</span>Process</a>',
             '<a href="#contact"><span>05</span>Contact</a>',
         ):
@@ -174,7 +174,7 @@ class ContentTest(unittest.TestCase):
                 self.assertIn(marker, HTML)
         for marker in (
             '<a href="#cv"><span>02</span>CV</a>',
-            '<a href="#work"><span>03</span>Work &amp; Services</a>',
+            '<a href="#work"><span>03</span>Portofolio &amp; Services</a>',
             '<a href="#process"><span>04</span>Process</a>',
             '<a href="#contact"><span>05</span>Contact</a>',
         ):
@@ -235,7 +235,7 @@ class ContentTest(unittest.TestCase):
     def test_cv_identity_and_services(self):
         for marker in (
             "Alan Nawa",
-            "Web &amp; AI Automation",
+            "Web, AI Automation &amp; Web Scraping",
             "Hi, I'm Alan Nawa",
             "I build clean websites and automated workflows",
             "AI &amp; workflow automation",
@@ -353,7 +353,7 @@ class ContentTest(unittest.TestCase):
                 self.assertIn(marker, HTML)
 
     def test_cv_note_and_fictional_disclosure(self):
-        self.assertIn("This section is my real CV", HTML)
+        self.assertNotIn("This section is my real CV", HTML)
         self.assertNotIn("names, metrics, email, and phone number are fictional", HTML)
         self.assertNotIn('class="demo-note"', HTML)
 

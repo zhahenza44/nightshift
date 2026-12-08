@@ -349,7 +349,7 @@ new Promise((resolve) => {
         statLabels.join(',') + ' :: ' + statValues.join(','));
       const cvText = cvSection ? cvSection.textContent.replace(/\s+/g, ' ').trim() : '';
       check('cv identity is visible',
-        cvText.includes('Alan Nawa') && cvText.includes('Web & AI Automation'),
+        cvText.includes('Alan Nawa') && cvText.includes('Web, AI Automation & Web Scraping'),
         cvText.slice(0, 120) || 'missing');
       const footerNote = doc.querySelector('.demo-note');
       check('contact demo note removed',
@@ -381,9 +381,9 @@ new Promise((resolve) => {
       check('contact panel sits flush with footer',
         Boolean(footerStyle) && footerStyle.marginTop === '0px' && belowPanel >= 0 && belowPanel <= 1,
         'marginTop=' + (footerStyle ? footerStyle.marginTop : 'missing') + ' below=' + belowPanel);
-      check('cv note separates real CV from portfolio sites',
-        cvText.includes('This section is my real CV') && cvText.includes('live client sites'),
-        cvText.includes('This section is my real CV') ? 'cv note present' : 'cv note missing');
+      check('cv note is removed',
+        !cvText.includes('This section is my real CV') && !cvText.includes('live client sites'),
+        !cvText.includes('This section is my real CV') ? 'cv note removed' : 'cv note present');
       const cvNav = doc.querySelectorAll('a[href="#cv"]');
       check('CV nav anchor reaches the CV section', cvNav.length === 2, 'anchors=' + cvNav.length);
       const cvContactParts = [
