@@ -3684,7 +3684,7 @@ html.has-cursor .cursor {
   margin-bottom: clamp(24px, 3vw, 40px);
 }
 
-.case-group-head--portfolio {
+.case-group-head--spaced {
   margin-top: clamp(52px, 7vw, 96px);
   margin-bottom: clamp(8px, 1vw, 14px);
 }
