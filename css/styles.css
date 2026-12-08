@@ -3684,6 +3684,11 @@ html.has-cursor .cursor {
   margin-bottom: clamp(24px, 3vw, 40px);
 }
 
+.case-group-head--portfolio {
+  margin-top: clamp(28px, 4vw, 56px);
+  margin-bottom: clamp(14px, 2vw, 24px);
+}
+
 .services-block {
   margin-top: clamp(90px, 12vw, 160px);
   padding-top: clamp(44px, 6vw, 76px);
