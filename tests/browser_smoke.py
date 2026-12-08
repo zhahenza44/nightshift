@@ -177,6 +177,13 @@ new Promise((resolve) => {
           link.getAttribute('target') === '_blank' &&
           (link.getAttribute('rel') || '').includes('noopener')),
         'links=' + portfolioLinks.length);
+      const frames = Array.from(doc.querySelectorAll('.project-card .pv-frame'));
+      const frameSrcs = frames.map((frame) => frame.getAttribute('src'));
+      check('portfolio previews embed live sites',
+        frames.length === 2 &&
+          frameSrcs.includes('https://yogasbikershop.com/') &&
+          frameSrcs.includes('https://rhinowalkindonesia.com/'),
+        frameSrcs.join(' | '));
       resolve(checks);
     } catch (error) {
       resolve([{name: 'normal pass portfolio links', pass: false,

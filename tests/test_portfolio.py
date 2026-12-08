@@ -96,8 +96,11 @@ class ContentTest(unittest.TestCase):
             'href="https://yogasbikershop.com/"',
             'href="https://rhinowalkindonesia.com/"',
             ">VISIT SITE <span",
-            'class="project-visual project-visual--yogas"',
-            'class="project-visual project-visual--rhinowalk"',
+            'class="project-visual project-visual--yogas project-visual--live"',
+            'class="project-visual project-visual--rhinowalk project-visual--live"',
+            'class="pv-frame"',
+            'title="Yogas Bike Shop website preview"',
+            'title="Rhinowalk Indonesia website preview"',
         ):
             with self.subTest(marker=marker):
                 self.assertIn(marker, HTML)
