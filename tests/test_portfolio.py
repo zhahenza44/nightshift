@@ -111,11 +111,10 @@ class ContentTest(unittest.TestCase):
     def test_sections_and_disclosure_are_english(self):
         for marker in (
             ">MANIFESTO</span>",
-            ">WORK &amp; SERVICES</span>",
+            ">PORTOFOLIO &amp; SERVICES</span>",
             ">CAPABILITIES</span>",
             ">PROCESS</span>",
             ">CONTACT</span>",
-            "Seven real cases and two live client sites",
             "Five things we take seriously",
             "AVG. TIMELINE 2–4 WEEKS",
             "Brief &amp; discovery",
@@ -193,7 +192,7 @@ class ContentTest(unittest.TestCase):
 
     def test_merged_work_and_services_contract(self):
         for marker in (
-            '>WORK &amp; SERVICES</span>',
+            '>PORTOFOLIO &amp; SERVICES</span>',
             '<span class="section-index">03</span>',
         ):
             with self.subTest(marker=marker):
@@ -272,10 +271,10 @@ class ContentTest(unittest.TestCase):
 
     def test_real_cases_move_into_work(self):
         for marker in (
-            '>REAL CASES / LIVE DEMOS</span>',
-            '>PORTOFOLIO</span>',
+            '>LIVE DEMOS</span>',
+            '>PORTOFOLIO &amp; SERVICES</span>',
             '07 REAL / 02 LIVE SITES / 05 MODULES',
-            '07 CASES / REAL WORK',
+            '07 CASES',
             'CV / PROFILE',
         ):
             with self.subTest(marker=marker):

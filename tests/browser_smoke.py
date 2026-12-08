@@ -413,8 +413,8 @@ new Promise((resolve) => {
         'cvDemoLinks=' + doc.querySelectorAll('#cv a[href^="demos/"]').length);
       const workLabels = Array.from(doc.querySelectorAll('#work .section-label'))
         .map((el) => el.textContent.trim());
-      const portfolioIndex = workLabels.indexOf('PORTOFOLIO');
-      const realIndex = workLabels.indexOf('REAL CASES / LIVE DEMOS');
+      const portfolioIndex = workLabels.indexOf('PORTOFOLIO & SERVICES');
+      const realIndex = workLabels.indexOf('LIVE DEMOS');
       const capabilitiesIndex = workLabels.indexOf('CAPABILITIES');
       check('case groups are labeled and ordered',
         portfolioIndex > -1 && realIndex > portfolioIndex && capabilitiesIndex > realIndex,
