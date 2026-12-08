@@ -3685,8 +3685,8 @@ html.has-cursor .cursor {
 }
 
 .case-group-head--portfolio {
-  margin-top: clamp(28px, 4vw, 56px);
-  margin-bottom: clamp(14px, 2vw, 24px);
+  margin-top: clamp(52px, 7vw, 96px);
+  margin-bottom: clamp(8px, 1vw, 14px);
 }
 
 .services-block {
