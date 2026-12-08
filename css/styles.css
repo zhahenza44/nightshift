@@ -959,6 +959,7 @@ html.has-cursor .cursor {
   mask-image: linear-gradient(to top, #000 8%, rgba(0, 0, 0, 0.6) 45%, transparent 88%);
   -webkit-mask-image: linear-gradient(to top, #000 8%, rgba(0, 0, 0, 0.6) 45%, transparent 88%);
   opacity: 0.9;
+  animation: grid-scroll 3s linear infinite;
 }
 
 .hero-horizon {
@@ -1002,6 +1003,12 @@ html.has-cursor .cursor {
   -webkit-mask-image: radial-gradient(circle, transparent 0 20%, #000 48%, transparent 76%);
   opacity: 0.65;
   animation: rings-drift 24s linear infinite;
+}
+
+@keyframes grid-scroll {
+  to {
+    background-position: 0 64px;
+  }
 }
 
 @keyframes rings-drift {
