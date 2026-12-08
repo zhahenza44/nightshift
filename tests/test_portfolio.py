@@ -33,7 +33,7 @@ class ContentTest(unittest.TestCase):
     def test_meta_copy_is_english(self):
         self.assertIn('name="description" content="NIGHT//SHIFT is a fictional digital studio', HTML)
         self.assertIn('property="og:title" content="NIGHT//SHIFT — Digital Studio"', HTML)
-        self.assertIn('property="og:description" content="Webs that cannot be ignored.', HTML)
+        self.assertIn('property="og:description" content="Webs built for the future.', HTML)
 
     def test_nightshift_sections_exist(self):
         for marker in (
@@ -46,6 +46,7 @@ class ContentTest(unittest.TestCase):
         ):
             with self.subTest(marker=marker):
                 self.assertIn(marker, HTML)
+        self.assertIn("WEB SCRAPING", HTML)
 
     def test_english_navigation_and_actions(self):
         for marker in (
@@ -70,10 +71,10 @@ class ContentTest(unittest.TestCase):
 
     def test_hero_copy_is_english(self):
         for marker in (
-            'aria-label="Webs that cannot be ignored."',
-            ">WEBS THAT</span>",
-            ">CANNOT BE</span>",
-            'id="hero-scramble">IGNORED.</span>',
+            'aria-label="Webs built for the future."',
+            ">WEBS BUILT</span>",
+            ">FOR THE</span>",
+            'id="hero-scramble">FUTURE.</span>',
             ">DIGITAL STUDIO</span>",
             ">EST. 2026</span>",
             "landing pages, company profiles, and AI automation systems",
@@ -223,7 +224,7 @@ class ContentTest(unittest.TestCase):
 
     def test_hero_stats_contract(self):
         for marker in (
-            '<div><dt>Projects</dt><dd><span class="count" data-count="1">1</span></dd></div>',
+            '<div><dt>Projects</dt><dd><span class="count" data-count="2">2</span></dd></div>',
             '<div><dt>Response</dt><dd>&lt;24<span>h</span></dd></div>',
         ):
             with self.subTest(marker=marker):

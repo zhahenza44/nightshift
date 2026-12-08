@@ -63,10 +63,10 @@ new Promise((resolve) => {
         doc.documentElement.className);
 
       const heroLabel = doc.querySelector('.hero-title').getAttribute('aria-label');
-      check('hero copy is English', heroLabel === 'Webs that cannot be ignored.', heroLabel);
+      check('hero copy is English', heroLabel === 'Webs built for the future.', heroLabel);
       const heroWords = Array.from(doc.querySelectorAll('.hero-title .title-inner'))
         .map((el) => el.textContent.trim()).join(' ');
-      check('hero headline words translated', heroWords === 'WEBS THAT CANNOT BE IGNORED.', heroWords);
+      check('hero headline words translated', heroWords === 'WEBS BUILT FOR THE FUTURE.', heroWords);
 
       const heroOpacity = ['.hero-copy', '.hero-stats', '.hero-foot']
         .map((selector) => Number(win.getComputedStyle(doc.querySelector(selector)).opacity));
@@ -345,7 +345,7 @@ new Promise((resolve) => {
       const statValues = Array.from(doc.querySelectorAll('.hero-stats dd'))
         .map((el) => el.textContent.trim());
       check('hero stats match owner update',
-        statLabels.join(',') === 'Projects,Response' && statValues.join(',') === '1,<24h',
+        statLabels.join(',') === 'Projects,Response' && statValues.join(',') === '2,<24h',
         statLabels.join(',') + ' :: ' + statValues.join(','));
       const cvText = cvSection ? cvSection.textContent.replace(/\s+/g, ' ').trim() : '';
       check('cv identity is visible',

@@ -78,7 +78,7 @@
 
   function startScramble() {
     if (!scrambleTarget) return;
-    const finalText = scrambleTarget.textContent.trim() || "IGNORED.";
+    const finalText = scrambleTarget.textContent.trim() || "FUTURE.";
     const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+/<>";
     let frame = 0;
     const totalFrames = 34;
