@@ -116,7 +116,7 @@ class ContentTest(unittest.TestCase):
             ">PROCESS</span>",
             ">CONTACT</span>",
             "Seven real cases and two live client sites",
-            "Four things we take seriously",
+            "Five things we take seriously",
             "AVG. TIMELINE 2–4 WEEKS",
             "Brief &amp; discovery",
             "Structure &amp; visual direction",
@@ -274,13 +274,13 @@ class ContentTest(unittest.TestCase):
         for marker in (
             '>REAL CASES / LIVE DEMOS</span>',
             '>PORTOFOLIO</span>',
-            '07 REAL / 02 LIVE SITES / 04 MODULES',
+            '07 REAL / 02 LIVE SITES / 05 MODULES',
             '07 CASES / REAL WORK',
             'CV / PROFILE',
         ):
             with self.subTest(marker=marker):
                 self.assertIn(marker, HTML)
-        for phrase in ('CV / SIX DEMOS', '03 FILES / 04 MODULES', 'class="cv-demo-list"'):
+        for phrase in ('CV / SIX DEMOS', '03 FILES / 04 MODULES', '03 FILES / 05 MODULES', 'class="cv-demo-list"'):
             with self.subTest(absent=phrase):
                 self.assertNotIn(phrase, HTML)
         cv_block = re.search(r'<section[^>]+id="cv".*?</section>', HTML, re.S).group(0)

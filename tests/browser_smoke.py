@@ -300,7 +300,7 @@ new Promise((resolve) => {
       const workSection = doc.querySelector('section#work');
       check('combined work section keeps both content blocks',
         Boolean(workSection) && workSection.querySelectorAll('.project-card').length === 2 &&
-          workSection.querySelectorAll('.service-card').length === 4,
+          workSection.querySelectorAll('.service-card').length === 5,
         'projects=' + (workSection ? workSection.querySelectorAll('.project-card').length : 'missing') +
           ' services=' + (workSection ? workSection.querySelectorAll('.service-card').length : 'missing'));
       const servicesBlock390 = doc.querySelector('.services-block');
