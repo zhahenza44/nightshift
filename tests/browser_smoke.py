@@ -119,6 +119,12 @@ new Promise((resolve) => {
         animationName('.footer-marquee div'));
       check('hero rings drift', animationName('.hero-rings') === 'rings-drift',
         animationName('.hero-rings'));
+      const gridLayer = doc.querySelector('.fx-grid');
+      const gridAnim = gridLayer
+        ? win.getComputedStyle(gridLayer, '::before').animationName : 'missing';
+      check('full-page grid overlay is animated', gridAnim === 'grid-drift', gridAnim);
+      check('hero grid floor scrolls', animationName('.hero-grid') === 'grid-scroll',
+        animationName('.hero-grid'));
 
       const earlyBar = doc.getElementById('scroll-progress');
       win.scrollTo({top: 200, behavior: 'instant'});
