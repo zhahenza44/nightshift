@@ -166,22 +166,20 @@ new Promise((resolve) => {
       check('menu label opens in English', menuButton.getAttribute('aria-label') === 'Open menu',
         menuButton.getAttribute('aria-label'));
 
-      const projectButton = doc.querySelector('[data-open-project="hypermart"]');
-      projectButton.scrollIntoView({block: 'center'});
-      projectButton.click();
-      const dialog = doc.getElementById('project-dialog');
-      check('case file dialog opens', dialog.open, String(dialog.open));
-      const dialogText = doc.getElementById('dialog-content').textContent;
-      check('dialog case copy is English',
-        dialogText.includes('CASE FILE 01 / E-COMMERCE') && dialogText.includes('Challenge') &&
-        dialogText.includes('Approach') && dialogText.includes('YEAR'),
-        dialogText.slice(0, 90).replace(/\s+/g, ' '));
-      check('dialog note discloses fictional case',
-        dialogText.includes('fictional case study for portfolio use'),
-        dialogText.includes('fictional case study for portfolio use') ? 'present' : 'missing');
+      const portfolioLinks = Array.from(doc.querySelectorAll('.project-card a.project-link'));
+      const portfolioHrefs = portfolioLinks.map((link) => link.getAttribute('href'));
+      check('portfolio site links present',
+        portfolioHrefs.includes('https://yogasbikershop.com/') &&
+        portfolioHrefs.includes('https://rhinowalkindonesia.com/'),
+        portfolioHrefs.join(' | '));
+      check('portfolio links open in a new tab',
+        portfolioLinks.length === 2 && portfolioLinks.every((link) =>
+          link.getAttribute('target') === '_blank' &&
+          (link.getAttribute('rel') || '').includes('noopener')),
+        'links=' + portfolioLinks.length);
       resolve(checks);
     } catch (error) {
-      resolve([{name: 'normal pass opens dialog', pass: false,
+      resolve([{name: 'normal pass portfolio links', pass: false,
         detail: String((error && error.stack) || error)}]);
     }
   })();
@@ -199,11 +197,10 @@ new Promise((resolve) => {
       const doc = document;
       const win = window;
       const viewport = win.innerWidth;
-      const dialog = doc.getElementById('project-dialog');
-      check('Escape closes case file dialog', !dialog.open, String(dialog.open));
-      check('focus returns to case file button',
-        doc.activeElement === doc.querySelector('[data-open-project="hypermart"]'),
-        (doc.activeElement && doc.activeElement.dataset.openProject) || '');
+      const portfolioLinks = Array.from(doc.querySelectorAll('.project-card a.project-link'));
+      check('portfolio cards render as external links',
+        portfolioLinks.length === 2 && portfolioLinks.every((link) => link.hasAttribute('href')),
+        'links=' + portfolioLinks.length);
 
       const contactMain = doc.querySelector('.contact-main');
       const mailActions = contactMain ? Array.from(contactMain.querySelectorAll('a[href^="mailto:"]')) : [];
@@ -295,7 +292,7 @@ new Promise((resolve) => {
         sectionIds.join(',') === 'top,studio,cv,work,process,contact', sectionIds.join(','));
       const workSection = doc.querySelector('section#work');
       check('combined work section keeps both content blocks',
-        Boolean(workSection) && workSection.querySelectorAll('.project-card').length === 3 &&
+        Boolean(workSection) && workSection.querySelectorAll('.project-card').length === 2 &&
           workSection.querySelectorAll('.service-card').length === 4,
         'projects=' + (workSection ? workSection.querySelectorAll('.project-card').length : 'missing') +
           ' services=' + (workSection ? workSection.querySelectorAll('.service-card').length : 'missing'));
@@ -377,8 +374,8 @@ new Promise((resolve) => {
       check('contact panel sits flush with footer',
         Boolean(footerStyle) && footerStyle.marginTop === '0px' && belowPanel >= 0 && belowPanel <= 1,
         'marginTop=' + (footerStyle ? footerStyle.marginTop : 'missing') + ' below=' + belowPanel);
-      check('cv note separates real CV from fictional case files',
-        cvText.includes('This section is my real CV') && cvText.includes('fictional'),
+      check('cv note separates real CV from portfolio sites',
+        cvText.includes('This section is my real CV') && cvText.includes('live client sites'),
         cvText.includes('This section is my real CV') ? 'cv note present' : 'cv note missing');
       const cvNav = doc.querySelectorAll('a[href="#cv"]');
       check('CV nav anchor reaches the CV section', cvNav.length === 2, 'anchors=' + cvNav.length);
@@ -410,22 +407,22 @@ new Promise((resolve) => {
       const workLabels = Array.from(doc.querySelectorAll('#work .section-label'))
         .map((el) => el.textContent.trim());
       const realIndex = workLabels.indexOf('REAL CASES / LIVE DEMOS');
-      const fictionalIndex = workLabels.indexOf('FICTIONAL CASE STUDIES');
+      const portfolioIndex = workLabels.indexOf('PORTOFOLIO');
       const capabilitiesIndex = workLabels.indexOf('CAPABILITIES');
       check('case groups are labeled and ordered',
-        realIndex > -1 && fictionalIndex > realIndex && capabilitiesIndex > fictionalIndex,
+        realIndex > -1 && portfolioIndex > realIndex && capabilitiesIndex > portfolioIndex,
         workLabels.join(' | '));
-      check('fictional case cards carry reveal class',
-        doc.querySelectorAll('.project-card.reveal').length === 3,
+      check('portfolio case cards carry reveal class',
+        doc.querySelectorAll('.project-card.reveal').length === 2,
         'cards=' + doc.querySelectorAll('.project-card.reveal').length);
-      check('fictional case cards use reveal transition',
-        Array.from(doc.querySelectorAll('.project-card.reveal')).length === 3 &&
+      check('portfolio case cards use reveal transition',
+        Array.from(doc.querySelectorAll('.project-card.reveal')).length === 2 &&
           Array.from(doc.querySelectorAll('.project-card.reveal')).every((el) =>
             win.getComputedStyle(el).transitionProperty.includes('opacity')),
         Array.from(doc.querySelectorAll('.project-card.reveal')).map((el) =>
           win.getComputedStyle(el).transitionProperty).join(' | '));
-      check('fictional case cards keep hover easing',
-        Array.from(doc.querySelectorAll('.project-card.reveal')).length === 3 &&
+      check('portfolio case cards keep hover easing',
+        Array.from(doc.querySelectorAll('.project-card.reveal')).length === 2 &&
           Array.from(doc.querySelectorAll('.project-card.reveal')).every((el) => {
             const props = win.getComputedStyle(el).transitionProperty;
             return props.includes('border-color') && props.includes('box-shadow');
@@ -468,6 +465,7 @@ new Promise((resolve) => {
         'demos/ruang-rapi/index.html', 'demos/kedai-kopi/index.html',
         'demos/rental-mobil/index.html', 'demos/nightshift/index.html',
         'https://github.com/zhahenza44/web-scraping-portfolio',
+        'https://yogasbikershop.com/', 'https://rhinowalkindonesia.com/',
         'https://instagram.com/zhahenzar', 'https://github.com/zhahenza44',
         'mailto:zhahenza666@proton.me',
       ];
@@ -492,7 +490,7 @@ new Promise((resolve) => {
       for (const [selector, label] of [
         ['#menu-btn', 'menu button'],
         ['.hero-actions .btn--primary', 'primary action'],
-        ['[data-open-project="hypermart"]', 'case file button'],
+        ['.project-card a.project-link', 'portfolio site link'],
         ['#send-message', 'send message button'],
       ]) {
         const el = doc.querySelector(selector);

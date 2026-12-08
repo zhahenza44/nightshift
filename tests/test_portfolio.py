@@ -88,15 +88,22 @@ class ContentTest(unittest.TestCase):
                 self.assertIn(marker, HTML)
         self.assertNotIn("EST. 2020", HTML)
 
-    def test_three_case_files_and_fictional_metrics(self):
-        for title in ("HYPERMART", "AEGIS", "VOID HOTEL"):
+    def test_portfolio_sites_are_listed(self):
+        for title in ("YOGAS BIKE SHOP", "RHINOWALK INDONESIA"):
             with self.subTest(title=title):
                 self.assertIn("<h3>" + title + "</h3>", HTML)
-        for metric in ("+38%", "120+", "2.4s", "-72%", "84%", "24/7",
-                       "+54%", "-31%", "4.8/5"):
-            with self.subTest(metric=metric):
-                self.assertIn(metric, HTML)
-        self.assertEqual(HTML.count('data-open-project='), 3)
+        for marker in (
+            'href="https://yogasbikershop.com/"',
+            'href="https://rhinowalkindonesia.com/"',
+            ">VISIT SITE <span",
+            'class="project-visual project-visual--yogas"',
+            'class="project-visual project-visual--rhinowalk"',
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, HTML)
+        self.assertNotIn('data-open-project="hypermart"', HTML)
+        self.assertNotIn('data-open-project="aegis"', HTML)
+        self.assertNotIn('data-open-project="voidhotel"', HTML)
 
     def test_sections_and_disclosure_are_english(self):
         for marker in (
@@ -105,7 +112,7 @@ class ContentTest(unittest.TestCase):
             ">CAPABILITIES</span>",
             ">PROCESS</span>",
             ">CONTACT</span>",
-            "Seven real cases and three fictional case studies",
+            "Seven real cases and two live client sites",
             "Four things we take seriously",
             "AVG. TIMELINE 2–4 WEEKS",
             "Brief &amp; discovery",
@@ -263,8 +270,8 @@ class ContentTest(unittest.TestCase):
     def test_real_cases_move_into_work(self):
         for marker in (
             '>REAL CASES / LIVE DEMOS</span>',
-            '>FICTIONAL CASE STUDIES</span>',
-            '07 REAL / 03 FICTIONAL / 04 MODULES',
+            '>PORTOFOLIO</span>',
+            '07 REAL / 02 LIVE SITES / 04 MODULES',
             '07 CASES / REAL WORK',
             'CV / PROFILE',
         ):
@@ -480,9 +487,8 @@ class InteractionTest(unittest.TestCase):
 
     def test_entrance_motion_targets_are_marked(self):
         for marker in (
-            '<article class="project-card reveal" data-project="hypermart">',
-            '<article class="project-card project-card--reverse reveal" data-project="aegis" style="--delay:.08s">',
-            '<article class="project-card reveal" data-project="voidhotel" style="--delay:.16s">',
+            '<article class="project-card reveal" data-project="yogasbikershop">',
+            '<article class="project-card project-card--reverse reveal" data-project="rhinowalk" style="--delay:.08s">',
             'class="reveal" href="https://instagram.com/zhahenzar" target="_blank" rel="noopener noreferrer" style="--delay:.08s"',
             'class="reveal" href="https://github.com/zhahenza44" target="_blank" rel="noopener noreferrer" style="--delay:.16s"',
             'class="reveal" href="mailto:zhahenza666@proton.me" style="--delay:.24s"',
