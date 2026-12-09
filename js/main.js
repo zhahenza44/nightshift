@@ -806,23 +806,28 @@
     const COLORS = ["#00e7ff", "#ff3d8d"];
     let w = 0;
     let h = 0;
+    let pageH = 0;
     let dpr = 1;
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = window.innerWidth;
       h = window.innerHeight;
+      pageH = Math.max(
+        document.documentElement.scrollHeight,
+        document.body.scrollHeight,
+        h
+      );
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       canvas.style.width = w + "px";
       canvas.style.height = h + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
     window.addEventListener("resize", resize);
 
     const cols = () => Math.max(2, Math.ceil(w / CELL) + 1);
-    const rows = () => Math.max(2, Math.ceil(h / CELL) + 1);
+    const rows = () => Math.max(2, Math.ceil(pageH / CELL) + 1);
     const rand = (n) => Math.floor(Math.random() * n);
 
     const cycles = [];
@@ -842,7 +847,7 @@
         speed: 90 + Math.random() * 55,
       });
     };
-    for (let i = 0; i < 5; i += 1) spawn();
+    for (let i = 0; i < 6; i += 1) spawn();
 
     const state = { running: false };
     window.__fxTron = state;
@@ -853,7 +858,14 @@
     const frame = (now) => {
       const dt = Math.min(now - last, 50) / 1000;
       last = now;
-      ctx.clearRect(0, 0, w, h);
+      pageH = Math.max(
+        document.documentElement.scrollHeight,
+        document.body.scrollHeight,
+        h
+      );
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, -scrollY * dpr);
+      ctx.clearRect(0, scrollY, w, h + 2);
 
       for (const c of cycles) {
         let move = c.speed * dt;
