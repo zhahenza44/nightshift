@@ -122,8 +122,13 @@ new Promise((resolve) => {
       const gridLayer = doc.querySelector('.fx-grid');
       const gridAnim = gridLayer
         ? win.getComputedStyle(gridLayer, '::before').animationName : 'missing';
-      check('full-page grid overlay is animated', gridAnim === 'grid-drift', gridAnim);
-      check('hero grid floor scrolls', animationName('.hero-grid') === 'grid-scroll',
+      check('full-page grid overlay stays static', gridAnim === 'none', gridAnim);
+      const tronCanvas = doc.querySelector('canvas.fx-tron');
+      check('tron light-cycle canvas exists', Boolean(tronCanvas),
+        tronCanvas ? `canvas ${tronCanvas.width}x${tronCanvas.height}` : 'missing');
+      check('tron light cycles are running', Boolean(win.__fxTron && win.__fxTron.running),
+        String(win.__fxTron && win.__fxTron.running));
+      check('hero grid floor stays static', animationName('.hero-grid') === 'none',
         animationName('.hero-grid'));
 
       const earlyBar = doc.getElementById('scroll-progress');

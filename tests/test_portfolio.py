@@ -39,7 +39,7 @@ class ContentTest(unittest.TestCase):
         for marker in (
             'id="boot"', 'class="boot-log"', 'class="boot-bar"', 'id="cursor"',
             'id="cursor-ring"', 'class="cursor-label"', 'class="fx-noise"',
-            'class="fx-scan"', 'id="scroll-progress"', 'id="site-header"',
+            'class="fx-scan"', 'class="fx-tron"', 'id="scroll-progress"', 'id="site-header"',
             'id="mobile-menu"', 'class="hero" id="top"', 'class="ticker"',
             'id="studio"', 'id="cv"', 'id="work"', 'id="process"',
             'id="contact"', 'class="site-footer"', 'id="project-dialog"',
@@ -409,7 +409,7 @@ class CssContractTest(unittest.TestCase):
     def test_nightshift_visual_markers(self):
         for marker in (
             "@keyframes boot-line", "@keyframes orb-spin", "@keyframes ticker",
-            "@keyframes footer-marquee", ".fx-scan", ".cursor-ring",
+            "@keyframes footer-marquee", ".fx-scan", ".fx-tron", ".cursor-ring",
             ".project-dialog", ".hero-horizon", ".hero-rings",
             "@media (prefers-reduced-motion: reduce)", ":focus-visible",
         ):
