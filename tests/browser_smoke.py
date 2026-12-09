@@ -119,17 +119,17 @@ new Promise((resolve) => {
         animationName('.footer-marquee div'));
       check('hero rings drift', animationName('.hero-rings') === 'rings-drift',
         animationName('.hero-rings'));
-      const gridLayer = doc.querySelector('.fx-grid');
-      const gridAnim = gridLayer
-        ? win.getComputedStyle(gridLayer, '::before').animationName : 'missing';
-      check('full-page grid overlay stays static', gridAnim === 'none', gridAnim);
+      check('full-page grid overlay removed', !doc.querySelector('.fx-grid'),
+        doc.querySelector('.fx-grid') ? 'present' : 'absent');
+      check('hero grid floor removed', !doc.querySelector('.hero-grid'),
+        doc.querySelector('.hero-grid') ? 'present' : 'absent');
       const tronCanvas = doc.querySelector('canvas.fx-tron');
       check('tron light-cycle canvas exists', Boolean(tronCanvas),
         tronCanvas ? `canvas ${tronCanvas.width}x${tronCanvas.height}` : 'missing');
       check('tron light cycles are running', Boolean(win.__fxTron && win.__fxTron.running),
         String(win.__fxTron && win.__fxTron.running));
-      check('hero grid floor stays static', animationName('.hero-grid') === 'none',
-        animationName('.hero-grid'));
+      const tronZ = tronCanvas ? Number.parseInt(win.getComputedStyle(tronCanvas).zIndex, 10) : 999;
+      check('tron canvas sits behind content', tronZ <= 1, 'z=' + tronZ);
 
       const earlyBar = doc.getElementById('scroll-progress');
       win.scrollTo({top: 200, behavior: 'instant'});

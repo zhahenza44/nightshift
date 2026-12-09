@@ -59,6 +59,7 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  isolation: isolate;
 }
 
 body.menu-open,
@@ -166,44 +167,11 @@ section[id] {
   pointer-events: none;
 }
 
-.fx-grid {
-  position: fixed;
-  inset: 0;
-  z-index: 6;
-  pointer-events: none;
-  overflow: hidden;
-}
-
 .fx-tron {
   position: fixed;
   inset: 0;
-  z-index: 7;
+  z-index: 1;
   pointer-events: none;
-}
-
-.fx-grid::before,
-.fx-grid::after {
-  content: "";
-  position: absolute;
-  inset: -120px;
-}
-
-.fx-grid::before {
-  background-image:
-    linear-gradient(rgba(0, 231, 255, 0.55) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 231, 255, 0.55) 1px, transparent 1px);
-  background-size: 80px 80px;
-  filter: drop-shadow(0 0 3px rgba(0, 231, 255, 1)) drop-shadow(0 0 12px rgba(0, 231, 255, 0.7));
-  opacity: 0.55;
-}
-
-.fx-grid::after {
-  background-image:
-    linear-gradient(rgba(255, 61, 141, 0.5) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 61, 141, 0.5) 1px, transparent 1px);
-  background-size: 240px 240px;
-  filter: drop-shadow(0 0 3px rgba(255, 61, 141, 1)) drop-shadow(0 0 12px rgba(255, 61, 141, 0.65));
-  opacity: 0.4;
 }
 
 .ghost-layer,
@@ -981,24 +949,6 @@ html.has-cursor .cursor {
   padding: calc(var(--header-h) + clamp(56px, 9vh, 110px)) 0 clamp(40px, 6vh, 68px);
   overflow: hidden;
   isolation: isolate;
-}
-
-.hero-grid {
-  position: absolute;
-  right: -12%;
-  bottom: -16%;
-  left: -12%;
-  z-index: -4;
-  height: 66%;
-  background-image:
-    linear-gradient(rgba(99, 245, 255, 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 245, 255, 0.11) 1px, transparent 1px);
-  background-size: 64px 64px;
-  transform: perspective(460px) rotateX(64deg);
-  transform-origin: center bottom;
-  mask-image: linear-gradient(to top, #000 8%, rgba(0, 0, 0, 0.6) 45%, transparent 88%);
-  -webkit-mask-image: linear-gradient(to top, #000 8%, rgba(0, 0, 0, 0.6) 45%, transparent 88%);
-  opacity: 0.9;
 }
 
 .hero-horizon {

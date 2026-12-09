@@ -802,41 +802,44 @@
     if (!canvas || !canvas.getContext) return;
     const ctx = canvas.getContext("2d");
     const CELL = 80;
-    const TRAIL_MS = 3200;
+    const TRAIL_MS = 3400;
     const COLORS = ["#00e7ff", "#ff3d8d"];
     let w = 0;
     let h = 0;
+    let dpr = 1;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
     window.addEventListener("resize", resize);
 
-    const cols = () => Math.max(2, Math.ceil(w / CELL));
-    const rows = () => Math.max(2, Math.ceil(h / CELL));
+    const cols = () => Math.max(2, Math.ceil(w / CELL) + 1);
+    const rows = () => Math.max(2, Math.ceil(h / CELL) + 1);
     const rand = (n) => Math.floor(Math.random() * n);
 
     const cycles = [];
     const spawn = () => {
       const horizontal = Math.random() < 0.5;
+      const dir = Math.random() < 0.5 ? 1 : -1;
+      const gx = rand(cols());
+      const gy = rand(rows());
       cycles.push({
-        x: rand(cols()),
-        y: rand(rows()),
-        dx: horizontal ? (Math.random() < 0.5 ? 1 : -1) : 0,
-        dy: horizontal ? 0 : (Math.random() < 0.5 ? 1 : -1),
+        x: gx * CELL,
+        y: gy * CELL,
+        dx: horizontal ? dir : 0,
+        dy: horizontal ? 0 : dir,
         color: COLORS[rand(COLORS.length)],
         trail: [],
-        turnIn: 2 + rand(7),
-        acc: 0,
-        speed: 0.0045 + Math.random() * 0.004,
+        distToTurn: (2 + rand(6)) * CELL,
+        speed: 90 + Math.random() * 55,
       });
     };
     for (let i = 0; i < 5; i += 1) spawn();
@@ -848,61 +851,82 @@
     let last = performance.now();
 
     const frame = (now) => {
-      const dt = Math.min(now - last, 60);
+      const dt = Math.min(now - last, 50) / 1000;
       last = now;
       ctx.clearRect(0, 0, w, h);
 
       for (const c of cycles) {
-        c.acc += dt * c.speed;
-        while (c.acc >= 1) {
-          c.acc -= 1;
-          c.turnIn -= 1;
-          if (c.turnIn <= 0) {
-            c.turnIn = 2 + rand(8);
+        let move = c.speed * dt;
+        while (move > 0) {
+          const step = Math.min(move, c.distToTurn);
+          c.x += c.dx * step;
+          c.y += c.dy * step;
+          c.distToTurn -= step;
+          move -= step;
+
+          const maxX = (cols() - 1) * CELL;
+          const maxY = (rows() - 1) * CELL;
+          if (c.x < -CELL) c.x += maxX + CELL;
+          if (c.x > maxX + CELL) c.x -= maxX + CELL;
+          if (c.y < -CELL) c.y += maxY + CELL;
+          if (c.y > maxY + CELL) c.y -= maxY + CELL;
+
+          c.trail.push({ x: c.x, y: c.y, t: now });
+
+          if (c.distToTurn <= 0.001) {
+            c.distToTurn = (2 + rand(7)) * CELL;
             const turn = Math.random() < 0.5 ? 1 : -1;
             const ndx = -c.dy * turn;
             const ndy = c.dx * turn;
             c.dx = ndx;
             c.dy = ndy;
           }
-          c.x += c.dx;
-          c.y += c.dy;
-          const cx = cols();
-          const cy = rows();
-          if (c.x < 0) c.x = cx - 1;
-          if (c.x >= cx) c.x = 0;
-          if (c.y < 0) c.y = cy - 1;
-          if (c.y >= cy) c.y = 0;
-          c.trail.push({ x: c.x, y: c.y, age: 0 });
         }
 
-        for (const point of c.trail) point.age += dt;
-        while (c.trail.length && c.trail[0].age > TRAIL_MS) c.trail.shift();
+        if (!c.trail.length) {
+          c.trail.push({ x: c.x, y: c.y, t: now });
+        } else {
+          const lastPoint = c.trail[c.trail.length - 1];
+          if (Math.abs(lastPoint.x - c.x) + Math.abs(lastPoint.y - c.y) > 0.5) {
+            c.trail.push({ x: c.x, y: c.y, t: now });
+          } else {
+            lastPoint.t = now;
+            lastPoint.x = c.x;
+            lastPoint.y = c.y;
+          }
+        }
 
-        ctx.lineWidth = 2;
+        while (c.trail.length > 2 && now - c.trail[0].t > TRAIL_MS) c.trail.shift();
+
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.shadowColor = c.color;
-        ctx.shadowBlur = 14;
         for (let i = 1; i < c.trail.length; i += 1) {
           const a = c.trail[i - 1];
           const b = c.trail[i];
-          ctx.globalAlpha = Math.max(0, 1 - b.age / TRAIL_MS) * 0.95;
+          const jump = Math.abs(b.x - a.x) + Math.abs(b.y - a.y);
+          if (jump > CELL * 1.5) continue;
+          const age = now - b.t;
+          if (age > TRAIL_MS) continue;
+          const alpha = Math.max(0, 1 - age / TRAIL_MS);
+          ctx.globalAlpha = alpha * 0.95;
           ctx.strokeStyle = c.color;
+          ctx.shadowColor = c.color;
+          ctx.shadowBlur = 10;
+          ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.moveTo(a.x * CELL + CELL / 2, a.y * CELL + CELL / 2);
-          ctx.lineTo(b.x * CELL + CELL / 2, b.y * CELL + CELL / 2);
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
           ctx.stroke();
         }
-        if (c.trail.length) {
-          const head = c.trail[c.trail.length - 1];
-          ctx.globalAlpha = 1;
-          ctx.fillStyle = "#ffffff";
-          ctx.shadowBlur = 18;
-          ctx.beginPath();
-          ctx.arc(head.x * CELL + CELL / 2, head.y * CELL + CELL / 2, 3, 0, Math.PI * 2);
-          ctx.fill();
-        }
+
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#dfffff";
+        ctx.shadowColor = c.color;
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
         ctx.globalAlpha = 1;
       }
 
